@@ -1,0 +1,42 @@
+# ============================================
+# CODEOWNERS
+# Формат: <шаблон пути> <владелец1> <владелец2> ...
+# Владелец: @username, @org/team-name или email
+# ВАЖНО: побеждает ПОСЛЕДНЕЕ совпавшее правило
+# ============================================
+
+# Владельцы по умолчанию для всего репозитория
+*                           @myorg/core-team
+
+# Фронтенд
+/frontend/                  @myorg/frontend-team
+*.css                       @myorg/frontend-team @designer-lead
+*.tsx                       @myorg/frontend-team
+
+# Бэкенд
+/backend/                   @myorg/backend-team
+/backend/payments/          @myorg/payments-team @alice
+
+# Инфраструктура и CI/CD
+/infra/                     @myorg/devops
+/.github/workflows/         @myorg/devops
+Dockerfile                  @myorg/devops
+*.tf                        @myorg/devops
+
+# Документация (в любой папке docs на любом уровне)
+docs/                       @myorg/tech-writers
+*.md                        @myorg/tech-writers
+
+# Зависимости: изменения требуют ревью безопасности
+package.json                @myorg/security
+package-lock.json           @myorg/security
+go.mod                      @myorg/security
+
+# Конкретный файл, один владелец
+/backend/config/secrets.yaml  @bob
+
+# Сам CODEOWNERS защищён от изменений
+/.github/CODEOWNERS         @myorg/admins
+
+# Исключение: у этой папки нет владельца (пустое правило)
+/frontend/generated/

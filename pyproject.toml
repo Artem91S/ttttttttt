@@ -1,10 +1,11 @@
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 
 [tool.ruff]
 line-length = 100
 target-version = "py313"
-extend-exclude = [".venv"]
+extend-exclude = [".venv", "mutants"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
@@ -12,4 +13,9 @@ select = ["E", "F", "I", "UP", "B"]
 [tool.mypy]
 python_version = "3.13"
 strict = true
-files = ["tests", "test_one.py", "test_two.py", ".claude/hooks"]
+plugins = ["pydantic.mypy"]
+files = ["tests", "test_one.py", "test_two.py", "settings.py", ".claude/hooks", ".claude/skills/init_project/scripts"]
+
+[tool.mutmut]
+source_paths = ["calculator.py"]
+pytest_add_cli_args_test_selection = ["tests/test_calculator.py"]

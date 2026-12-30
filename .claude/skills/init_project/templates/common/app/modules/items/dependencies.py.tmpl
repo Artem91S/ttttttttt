@@ -1,0 +1,13 @@
+from typing import Annotated
+
+from fastapi import Depends
+
+from app.api.dependencies import SessionDep
+from app.modules.items.service import ItemService
+
+
+def get_item_service(session: SessionDep) -> ItemService:
+    return ItemService(session)
+
+
+ItemServiceDep = Annotated[ItemService, Depends(get_item_service)]

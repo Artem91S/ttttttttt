@@ -1,0 +1,17 @@
+import pytest
+
+from app.modules.items.rules import normalize_name
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [("  apple  ", "apple"), ("red   apple", "red apple"), ("\tbanana\n", "banana")],
+)
+def test_normalize_name_cleans_whitespace(raw: str, expected: str) -> None:
+    assert normalize_name(raw) == expected
+
+
+@pytest.mark.parametrize("raw", ["", "   ", "\n\t"])
+def test_normalize_name_rejects_blank(raw: str) -> None:
+    with pytest.raises(ValueError, match=r"^Item name must not be blank$"):
+        normalize_name(raw)

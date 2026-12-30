@@ -1,0 +1,11 @@
+"""Pure business rules for items. No I/O, so they are unit-tested without a database."""
+
+MAX_NAME_LENGTH = 100
+
+
+def normalize_name(name: str) -> str:
+    """Trim the name and collapse inner whitespace. Reject blank names."""
+    normalized = " ".join(name.split())
+    if not normalized:
+        raise ValueError("Item name must not be blank")
+    return normalized

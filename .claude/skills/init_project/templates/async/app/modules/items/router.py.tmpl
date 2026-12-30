@@ -1,0 +1,16 @@
+from fastapi import APIRouter, status
+
+from app.modules.items.dependencies import ItemServiceDep
+from app.modules.items.schemas import ItemCreate, ItemRead
+
+router = APIRouter(prefix="/items", tags=["items"])
+
+
+@router.post("", status_code=status.HTTP_201_CREATED)
+async def create_item(payload: ItemCreate, service: ItemServiceDep) -> ItemRead:
+    return ItemRead.model_validate(await service.create(payload.name))
+
+
+@router.get("/{item_id}")
+async def get_item(item_id: int, service: ItemServiceDep) -> ItemRead:
+    return ItemRead.model_validate(await service.get(item_id))

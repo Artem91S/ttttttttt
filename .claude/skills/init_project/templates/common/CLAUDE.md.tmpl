@@ -1,0 +1,23 @@
+# CLAUDE.md
+
+Guidance for Claude Code in this repository.
+
+## Commands
+
+- Install: `python3.13 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt`
+- Lint: `.venv/bin/ruff check .` · Format check: `.venv/bin/ruff format --check .`
+- Types: `.venv/bin/mypy`
+- Unit tests: `.venv/bin/pytest` · Integration tests: `.venv/bin/pytest -m integration`
+- Create tables: `.venv/bin/python -m app.db.create_tables`
+- Run: `.venv/bin/uvicorn app.main:create_app --factory --reload`
+- Mutation testing for one function: the `mutate` skill in `.claude/skills/mutate`
+
+## Architecture rules
+
+- Layers: router (HTTP only) → service (logic and transactions) → session and models. Routers never use the session directly.
+- Each domain lives in `app/modules/<name>/`: `router.py`, `schemas.py`, `models.py`, `service.py`, `dependencies.py`.
+- Pure business rules go into modules without I/O (for example `rules.py`). They are tested in `tests/unit` and mutation-tested without a database.
+- Settings come only from environment variables or `.env`, through `app/core/config.py`. Never hard-code secrets.
+- Domain errors raise exceptions from `app/core/exceptions.py`. The HTTP mapping is in `register_exception_handlers`.
+- No Alembic. `create_tables` creates missing tables only. Changing an existing column needs a manual migration.
+- `tests/unit` must not need a database. Mark tests that do with `@pytest.mark.integration`.

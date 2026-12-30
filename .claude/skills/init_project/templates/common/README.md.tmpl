@@ -1,0 +1,46 @@
+# __PROJECT_NAME__
+
+FastAPI service with Pydantic v2 and SQLAlchemy 2.
+
+## Setup
+
+```bash
+python3.13 -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt
+cp .env.example .env        # adjust DATABASE_URL if needed
+```
+
+Create the database on your server first (the app does not create it), then the tables:
+
+```bash
+.venv/bin/python -m app.db.create_tables
+```
+
+## Run
+
+```bash
+.venv/bin/uvicorn app.main:create_app --factory --reload
+```
+
+Interactive docs: http://127.0.0.1:8000/docs
+
+## Checks
+
+```bash
+.venv/bin/ruff check .
+.venv/bin/ruff format --check .
+.venv/bin/mypy
+.venv/bin/pytest                 # unit tests, no database needed
+.venv/bin/pytest -m integration  # needs DATABASE_URL pointing at a test database
+```
+
+## Layout
+
+```
+app/core/        settings, logging, exception handlers
+app/db/          SQLAlchemy base, engine, session, create_tables
+app/api/         top-level router, shared dependencies, health checks
+app/modules/     one folder per domain: router, schemas, models, service, dependencies
+tests/unit/      fast tests without I/O
+tests/integration/  tests against a real database
+```

@@ -1,0 +1,24 @@
+from sqlalchemy.orm import Session
+
+from app.core.exceptions import NotFoundError
+from app.modules.items.models import Item
+
+
+class ItemService:
+    """Business operations on items. Owns the transaction boundaries."""
+
+    def __init__(self, session: Session) -> None:
+        self._session = session
+
+    def create(self, name: str) -> Item:
+        item = Item(name=name)
+        self._session.add(item)
+        self._session.commit()
+        self._session.refresh(item)
+        return item
+
+    def get(self, item_id: int) -> Item:
+        item = self._session.get(Item, item_id)
+        if item is None:
+            raise NotFoundError("Item", item_id)
+        return item

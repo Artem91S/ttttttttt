@@ -11,5 +11,34 @@
         ]
       }
     ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "allowUnsandboxedCommands": false,
+    "failIfUnavailable": true,
+     "network": {
+      "allowedDomains": ["github.com", "api.github.com"],
+       "strictAllowlist": true,
+       "tlsTerminate": {}
+    },
+    "credentials": {
+      "files": [
+        {
+          "path": "./.env",
+          "mode": "deny"
+        }
+      ]
+    },
+    "envVars": [
+      {
+        "name": "APP_TOKEN",
+        "mode": "deny"
+      }
+    ]
+  },
+  "permissions": {
+    "ask": [
+      "Read(./.env)", "Bash(git push *)", "Bash(gh pr create *)"
+    ]
   }
 }

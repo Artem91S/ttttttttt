@@ -1,4 +1,7 @@
-{
+{ "env": {
+  "APP_ENV_FILE": ".env.test"
+},
+
   "hooks": {
     "PostToolUse": [
       {
@@ -27,14 +30,17 @@
           "path": "./.env",
           "mode": "deny"
         }
-      ]
-    },
-    "envVars": [
-      {
-        "name": "APP_TOKEN",
-        "mode": "deny"
-      }
+      ],
+      "envVars": [
+        {
+          "name": "GITHUB_TOKEN",
+          "mode": "mask",
+          "injectHosts": ["github.com"]
+        },
+       { "name": "APP_TOKEN", "mode": "deny" }
     ]
+    }
+
   },
   "permissions": {
     "ask": [

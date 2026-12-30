@@ -26,6 +26,11 @@ Other:
 - Run the hook manually: it reads a Claude Code hook event as JSON on stdin, e.g.
   `echo '{"tool_input": {"file_path": "x.py"}}' | python3 .claude/hooks/lint-edited.py`
 
+## Тести
+
+- Запускай `pytest` з кореня проєкту, не `pytest .`
+- Тести використовують `.env.test`. Файл `.env` заблоковано навмисно: не читай його й не пропонуй зняти блокування.
+
 ## Architecture
 
 - `test_one.py`, `test_two.py` — standalone scripts, each printing fixed messages. No shared code. Not collected by pytest (`testpaths = ["tests"]`).
@@ -36,4 +41,4 @@ Other:
 - `.claude/skills/init_project/` — skill `/init_project` that creates a new FastAPI project. `scripts/scaffold.py` is stdlib-only and renders `templates/{common,sync|async,postgres|mssql}/`. Every template file ends in `.tmpl`, so this repo's ruff and mypy never see them. Placeholders are `__PROJECT_NAME__`, `__DB_DEPS__`, `__DATABASE_URL__`. To change the generated project, edit the template, not the output.
 - `tests/test_scaffold.py` — generates all four variants into `tmp_path` and checks the result. After a template change, run `pytest tests/test_scaffold.py`.
 - `.claude/skills/mutate/` — skill for mutation testing one function (uses mutmut).
-- `settings.py` — reads `APP_TOKEN` from the environment or from `.env` (next to the file). `python settings.py` prints the token. `.env` is git-ignored; `.env.example` is the committed template. `tests/test_settings.py` covers it.
+- `settings.py` — reads `APP_TOKEN` from the environment or from an env file. The env file is `.env` next to the file by default; set `APP_ENV_FILE` to use another one (a relative path is resolved against the file's folder, e.g. `.env.test`, which the tests use). `python settings.py` prints the token. `.env` is git-ignored; `.env.example` is the committed template. `tests/test_settings.py` covers it.

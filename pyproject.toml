@@ -1,6 +1,7 @@
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+addopts = "--confcutdir=tests"
 
 [tool.ruff]
 line-length = 100

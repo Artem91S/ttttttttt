@@ -9,3 +9,4 @@ htmlcov/
 
 # Local secrets: never commit
 .env
+.env.test
